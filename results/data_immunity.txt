@@ -1,0 +1,12 @@
+1. Menambah presensi dan mengisi logbook
+{"id": 5036, "attendance_id": 5036, "materi": "Data ini harus tetap ada", "kendala": "", "catatan_koreksi": "", "status": "Draft", "created_at": "2026-12-16T23:14:18+07:00", "updated_at": "2026-12-16T23:14:18+07:00", "nama_asisten": "Uji Persistensi", "nim_asisten": "888888", "modul": "Uji data immunity 231418", "tanggal": "2026-01-01", "status_hadir": "Hadir", "dicatat_oleh": "8104d5b1082f"}
+
+2. Menghapus paksa semua kontainer backend
+docker rm -f 8104d5b1082f 811fdfba119d
+Backend tidak bisa diakses: HTTP Error 504: Gateway Time-out
+
+3. Membangun ulang backend
+4. Membaca data yang sama dari kontainer baru
+{"id": 5036, "attendance_id": 5036, "materi": "Data ini harus tetap ada", "kendala": "", "catatan_koreksi": "", "status": "Draft", "created_at": "2026-12-16T23:14:18+07:00", "updated_at": "2026-12-16T23:14:18+07:00", "nama_asisten": "Uji Persistensi", "nim_asisten": "888888", "modul": "Uji data immunity 231418", "tanggal": "2026-01-01", "status_hadir": "Hadir", "dicatat_oleh": "8104d5b1082f"}
+
+LULUS: data sebelum dan sesudah sama persis

@@ -1,0 +1,164 @@
+{
+    "metrics": {
+        "data_received": {
+            "count": 103493912,
+            "rate": 1214493.4330264425
+        },
+        "http_req_duration{expected_response:true}": {
+            "p(90)": 157.58079100000003,
+            "p(95)": 186.90199099999998,
+            "avg": 74.15973711631702,
+            "min": 0.074257,
+            "med": 63.614175,
+            "max": 1234.898561
+        },
+        "http_req_waiting": {
+            "p(95)": 186.7598932,
+            "avg": 74.01097840967088,
+            "min": 0,
+            "med": 63.504703,
+            "max": 1234.702643,
+            "p(90)": 157.3831528000001
+        },
+        "http_req_duration": {
+            "p(95)": 186.90199099999998,
+            "avg": 74.15973711631702,
+            "min": 0.074257,
+            "med": 63.614175,
+            "max": 1234.898561,
+            "p(90)": 157.58079100000003,
+            "thresholds": {
+                "p(95)<300": false
+            }
+        },
+        "http_reqs": {
+            "count": 22645,
+            "rate": 265.7374067653737
+        },
+        "http_req_connecting": {
+            "med": 0,
+            "max": 36.114792,
+            "p(90)": 0,
+            "p(95)": 0,
+            "avg": 0.0036386960035327902,
+            "min": 0
+        },
+        "data_sent": {
+            "count": 2477758,
+            "rate": 29076.307596032624
+        },
+        "checks": {
+            "passes": 36662,
+            "fails": 0,
+            "thresholds": {
+                "rate>0.99": false
+            },
+            "value": 1
+        },
+        "http_req_tls_handshaking": {
+            "avg": 0,
+            "min": 0,
+            "med": 0,
+            "max": 0,
+            "p(90)": 0,
+            "p(95)": 0
+        },
+        "http_req_sending": {
+            "min": 0.004327,
+            "med": 0.015118,
+            "max": 13.657248,
+            "p(90)": 0.04868360000000002,
+            "p(95)": 0.0779989999999999,
+            "avg": 0.027928786752042467
+        },
+        "vus": {
+            "value": 2,
+            "min": 1,
+            "max": 50
+        },
+        "http_req_receiving": {
+            "p(95)": 0.28580939999999977,
+            "avg": 0.12082991989401758,
+            "min": 0.01626,
+            "med": 0.082805,
+            "max": 11.026408,
+            "p(90)": 0.17531359999999999
+        },
+        "http_req_blocked": {
+            "p(95)": 0.01765119999999997,
+            "avg": 0.014242783572532424,
+            "min": 0.001469,
+            "med": 0.005104,
+            "max": 50.873974,
+            "p(90)": 0.010997200000000006
+        },
+        "vus_max": {
+            "value": 50,
+            "min": 50,
+            "max": 50
+        },
+        "iteration_duration": {
+            "avg": 220.3416923880081,
+            "min": 101.082586,
+            "med": 181.956415,
+            "max": 3161.672092,
+            "p(90)": 407.2617330000001,
+            "p(95)": 516.4572198999999
+        },
+        "http_req_failed": {
+            "passes": 0,
+            "fails": 22645,
+            "thresholds": {
+                "rate<0.01": false
+            },
+            "value": 0
+        },
+        "iterations": {
+            "rate": 164.9813292874537,
+            "count": 14059
+        }
+    },
+    "root_group": {
+        "id": "d41d8cd98f00b204e9800998ecf8427e",
+        "groups": {},
+        "checks": {
+            "GET /logs 200": {
+                "name": "GET /logs 200",
+                "path": "::GET /logs 200",
+                "id": "708d28753fa40eace5b11c15809920f3",
+                "passes": 14059,
+                "fails": 0
+            },
+            "ada X-Handled-By": {
+                "path": "::ada X-Handled-By",
+                "id": "a703561d78f65f899b3477543599be10",
+                "passes": 14059,
+                "fails": 0,
+                "name": "ada X-Handled-By"
+            },
+            "POST /attendance 201": {
+                "name": "POST /attendance 201",
+                "path": "::POST /attendance 201",
+                "id": "e5def39ae00b4002fd6c840375b60882",
+                "passes": 2848,
+                "fails": 0
+            },
+            "PUT /logs 200": {
+                "path": "::PUT /logs 200",
+                "id": "7ae53784e298e2b85c709623fb0bd73c",
+                "passes": 2848,
+                "fails": 0,
+                "name": "PUT /logs 200"
+            },
+            "DELETE /attendance 200": {
+                "name": "DELETE /attendance 200",
+                "path": "::DELETE /attendance 200",
+                "id": "e6ee24334adfe502c5497e3d818a77fb",
+                "passes": 2848,
+                "fails": 0
+            }
+        },
+        "name": "",
+        "path": ""
+    }
+}
