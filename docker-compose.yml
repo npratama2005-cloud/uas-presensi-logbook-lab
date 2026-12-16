@@ -1,0 +1,52 @@
+name: presensi-lab
+
+services:
+  nginx:
+    build:
+      context: .
+      dockerfile: nginx/Dockerfile
+    ports:
+      - "${APP_PORT:-8088}:80"
+    depends_on:
+      backend:
+        condition: service_healthy
+    networks:
+      - app-net
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1/"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+
+  # tanpa ports dan container_name supaya bisa di-scale
+  backend:
+    build: ./backend
+    expose:
+      - "5000"
+    volumes:
+      - assistant-log-data:/data
+    networks:
+      - app-net
+    healthcheck:
+      test: ["CMD", "python3", "-c", "import urllib.request as u; u.urlopen('http://127.0.0.1:5000/health', timeout=3)"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 5s
+    deploy:
+      replicas: 2
+      resources:
+        limits:
+          cpus: "1.0"
+          memory: 256M
+    restart: unless-stopped
+
+volumes:
+  assistant-log-data:
+    name: assistant-log-data
+
+networks:
+  app-net:
+    name: app-net
+    driver: bridge
