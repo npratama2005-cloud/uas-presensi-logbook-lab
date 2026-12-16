@@ -6,6 +6,8 @@ Topik nomor 5, Presensi & Logbook Asisten Lab. Asisten mencatat kehadiran per se
 
 ## Anggota
 
+Akun GitHub: npratama2005-cloud (Naufal), keyzard90-ctrl (Keyzard), dan PINKSANTIN0 (Patar).
+
 | Nama | NIM | Peran | Bagian |
 |---|---|---|---|
 | Naufal Pratama | 101012300039 | Backend | `backend/` |
