@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Presensi & Logbook Asisten Lab</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="atas">
+    <div>
+      <h1>Presensi & Logbook Asisten Lab</h1>
+      <p>Catat kehadiran per sesi modul, lalu lengkapi logbooknya.</p>
+    </div>
+    <div class="server">
+      <div>Dilayani kontainer <code id="kontainer">-</code></div>
+      <div id="riwayat" class="riwayat" aria-label="Jumlah request per kontainer"></div>
+    </div>
+  </header>
+
+  <div id="pesan" class="pesan" role="status" aria-live="polite" hidden></div>
+
+  <main>
+    <section class="panel">
+      <h2>Catat presensi</h2>
+      <form id="form-presensi" novalidate>
+        <label>Nama asisten
+          <input name="nama_asisten" maxlength="100" autocomplete="name">
+        </label>
+        <label>NIM
+          <input name="nim_asisten" maxlength="20" inputmode="numeric">
+        </label>
+        <label>Modul
+          <input name="modul" maxlength="100" placeholder="Modul 3 - Docker">
+        </label>
+        <div class="dua">
+          <label>Tanggal
+            <input name="tanggal" type="date">
+          </label>
+          <label>Kehadiran
+            <select name="status_hadir">
+              <option>Hadir</option>
+              <option>Izin</option>
+              <option>Sakit</option>
+              <option>Alpha</option>
+            </select>
+          </label>
+        </div>
+        <button class="utama" type="submit">Simpan presensi</button>
+        <p class="bantuan">Logbook berstatus Draft dibuat otomatis untuk setiap presensi.</p>
+      </form>
+    </section>
+
+    <section class="daftar">
+      <div class="baris-atas">
+        <div class="tab" role="group" aria-label="Pilih data">
+          <button type="button" data-tab="logs" aria-pressed="true">Logbook</button>
+          <button type="button" data-tab="attendance" aria-pressed="false">Presensi</button>
+        </div>
+        <label class="saring" id="wadah-filter">Status
+          <select id="filter"></select>
+        </label>
+        <button type="button" id="muat">Muat ulang</button>
+      </div>
+      <div id="isi" aria-live="polite"></div>
+      <div class="halaman">
+        <button type="button" id="sebelum">Sebelumnya</button>
+        <span id="info-halaman"></span>
+        <button type="button" id="sesudah">Berikutnya</button>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="dialog">
+    <form id="form-dialog" method="dialog" novalidate>
+      <h2 id="dialog-judul"></h2>
+      <p id="dialog-teks"></p>
+      <div id="dialog-field"></div>
+      <p id="dialog-error" class="error" role="alert"></p>
+      <div class="aksi">
+        <button type="button" id="dialog-batal">Batal</button>
+        <button type="submit" id="dialog-ok" class="utama"></button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>
