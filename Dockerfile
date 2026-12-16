@@ -1,12 +1,13 @@
-FROM docker:29-cli AS docker
+FROM python:3.11-slim
 
-FROM jenkins/jenkins:lts
-USER root
+WORKDIR /app
 
-RUN apt-get update \
-    && apt-get install -y --no-install-recommends python3 curl \
-    && rm -rf /var/lib/apt/lists/*
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
 
-# Docker CLI + plugin compose dan buildx, daemon-nya tetap milik laptop
-COPY --from=docker /usr/local/bin/docker /usr/local/bin/docker
-COPY --from=docker /usr/local/libexec/docker/cli-plugins /usr/local/libexec/docker/cli-plugins
+COPY app.py db.py ./
+
+ENV DB_PATH=/data/logbook.db PYTHONUNBUFFERED=1
+EXPOSE 5000
+
+CMD ["gunicorn", "--workers", "1", "--threads", "4", "--bind", "0.0.0.0:5000", "app:app"]
